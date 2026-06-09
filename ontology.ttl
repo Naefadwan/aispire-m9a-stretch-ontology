@@ -1,0 +1,72 @@
+@prefix : <http://example.org/coffee#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# --- Classes ---
+
+:Beverage a rdfs:Class ;
+    rdfs:label "Beverage" .
+
+:Coffee a rdfs:Class ;
+    rdfs:subClassOf :Beverage ;
+    skos:prefLabel "Coffee"@en ;
+    skos:altLabel "Café"@en .
+
+:Tea a rdfs:Class ;
+    rdfs:subClassOf :Beverage ;
+    rdfs:label "Tea" .
+
+:Roaster a rdfs:Class ;
+    rdfs:label "Roaster" .
+
+:Origin a rdfs:Class ;
+    rdfs:label "Origin" .
+
+# --- Roasters ---
+
+:CounterCulture a :Roaster ;
+    rdfs:label "Counter Culture Coffee" .
+
+:Onyx a :Roaster ;
+    rdfs:label "Onyx Coffee Lab" .
+
+# --- Origins ---
+
+:Ethiopia a :Origin ;
+    rdfs:label "Ethiopia" .
+
+:Colombia a :Origin ;
+    rdfs:label "Colombia" .
+
+# --- Coffees ---
+
+:Yirgacheffe a :Coffee ;
+    rdfs:label "Ethiopian Yirgacheffe" ;
+    skos:prefLabel "Ethiopian Yirgacheffe"@en ;
+    skos:altLabel "Yirga Cheffe"@en ;
+    :producedBy :CounterCulture ;
+    :originatesFrom :Ethiopia ;
+    :processingMethod "Washed" ;
+    :cuppingScore 87 .
+
+:ColombianSupremo a :Coffee ;
+    rdfs:label "Colombian Supremo" ;
+    :producedBy :CounterCulture ;
+    :originatesFrom :Colombia ;
+    :processingMethod "Natural" .
+
+:GuatemalanAntigua a :Coffee ;
+    rdfs:label "Guatemalan Antigua" ;
+    :producedBy :Onyx ;
+    :roastLevel "Medium" .
+
+# --- Teas ---
+
+:Darjeeling a :Tea ;
+    rdfs:label "Darjeeling First Flush" .
+
+:Sencha a :Tea ;
+    rdfs:label "Organic Sencha" ;
+    :originatesFrom :Ethiopia .
